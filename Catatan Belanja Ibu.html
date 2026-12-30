@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Catatan Belanja Ibu</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{--bg:#FFF8EE;--cd:#fff;--ln:#EADFCB;--tx:#2B2118;--mu:#6B5B4B;--gr:#2F7D4F;--gl:#EAF5EC;--dn:#F3EBDD;--rd:#B3261E;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1C1712;--cd:#2A231B;--ln:#43382B;--tx:#F5EBDD;--mu:#BBAA95;--gr:#6FC48C;--gl:#1F3327;--dn:#251F18;--rd:#FF8A80}}
+:root[data-theme="dark"]{--bg:#1C1712;--cd:#2A231B;--ln:#43382B;--tx:#F5EBDD;--mu:#BBAA95;--gr:#6FC48C;--gl:#1F3327;--dn:#251F18;--rd:#FF8A80}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:500 16px Nunito,system-ui,sans-serif}
+#app{max-width:430px;height:100%;margin:0 auto;display:flex;flex-direction:column}
+#v{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+nav{display:flex;border-top:1px solid var(--ln);background:var(--cd)}
+nav button{flex:1;height:56px;border:0;background:none;color:var(--mu);font:800 13px Nunito,sans-serif}
+nav button[aria-current=page]{color:var(--gr);box-shadow:inset 0 3px var(--gr)}
+h1{margin:0;font-size:26px}.sub,.mu{font-size:14px;color:var(--mu)}.hd{font-size:14px;font-weight:800;color:var(--mu);margin-top:4px}
+.c{background:var(--cd);border:1px solid var(--ln);border-radius:16px;padding:14px}
+.sp{display:flex;justify-content:space-between}.rw{display:flex;gap:6px;flex-wrap:wrap}.col{display:flex;flex-direction:column;gap:8px}
+.sr{position:absolute;left:-9999px}
+.in{width:100%;box-sizing:border-box;height:50px;border:1px solid var(--ln);border-radius:14px;padding:0 16px;background:var(--cd);color:var(--tx);font:500 16px Nunito,sans-serif}
+.m{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:0 16px;border-radius:14px;background:var(--cd);border:1px solid var(--ln);font:800 16px Nunito,sans-serif;color:var(--tx);text-align:left}
+.m span{flex:1}.m small{display:block;font-size:12px;font-weight:500;color:var(--mu)}.m i{font-style:normal;font-size:14px;color:var(--mu)}
+.s{border:2px solid var(--gr);background:var(--gl)}.t{font-size:13px;color:var(--gr)}
+.ch{height:40px;padding:0 13px;border-radius:20px;border:1px solid var(--ln);background:var(--cd);color:var(--tx);font:800 14px Nunito,sans-serif}
+.ch[aria-pressed=true]{border:2px solid var(--gr);background:var(--gl);color:var(--gr)}
+.btn{height:52px;width:100%;border:0;border-radius:14px;background:#B4531A;color:#fff;font:800 16px Nunito,sans-serif}.btn:disabled{opacity:.5}
+.btn.o{background:none;border:2px solid var(--gr);color:var(--gr)}.btn.d{background:none;border:2px dashed var(--gr);color:var(--gr)}
+.row{display:flex;align-items:center;gap:12px;min-height:54px;padding:6px 14px;border-radius:14px;background:var(--cd);border:1px solid var(--ln)}
+.row>input[type=checkbox]{width:26px;height:26px;accent-color:var(--gr);margin:0}
+.row div{flex:1;font-weight:800}.row small{display:block;font-weight:500;font-size:12px;color:var(--mu)}.row em{font-style:normal;font-weight:800}
+.row.x{background:var(--dn)}.row.x div{text-decoration:line-through;color:var(--mu)}
+.row input[type=number]{width:92px;height:40px;box-sizing:border-box;border:1px solid var(--ln);border-radius:10px;padding:0 8px;background:var(--bg);color:var(--tx);font:800 15px Nunito,sans-serif;text-align:right}
+.tg{font-size:11px;font-weight:800;color:#8A4410;background:#FDE6CF;border-radius:8px;padding:2px 8px;margin-left:6px}
+.gc{background:#2F7D4F;color:#fff;border-radius:16px;padding:14px}.tr{height:10px;border-radius:5px;background:#1F5A38;margin:8px 0}.tr i{display:block;height:10px;border-radius:5px;background:#FFF8EE}
+.bars{position:relative;display:flex;gap:4px;height:136px;align-items:flex-end}.bars>div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font-size:12px;font-weight:700}
+.bars i{display:block;width:70%;max-width:26px;border-radius:6px 6px 0 0;background:var(--gr)}.bars .o{background:var(--rd)}.bars em{font-style:normal;color:var(--rd);font-weight:800}
+.ln{position:absolute;left:0;right:0;border-top:2px dashed #B4531A}.days{display:flex;gap:4px;font-size:12px;font-weight:700;color:var(--mu)}.days span{flex:1;text-align:center}
+@keyframes bob{50%{transform:translateY(-6px)}}@keyframes dr{to{transform:translateX(16px)}}
+.bob{animation:bob 2.4s ease-in-out infinite}.cl{animation:dr 6s ease-in-out infinite alternate}
+@media (prefers-reduced-motion:reduce){.bob,.cl{animation:none}}
+</style></head><body>
+<div id="app"><main id="v"></main>
+<nav><button data-a="go" data-v="home">Beranda</button><button data-a="go" data-v="menu">Menu</button><button data-a="go" data-v="pasar">Pasar</button><button data-a="go" data-v="budget">Budget</button></nav></div>
+<script>
+const rp=n=>'Rp'+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.'),rb=n=>Math.round(n/1000)+'rb';
+const DN=['Sen','Sel','Rab','Kam','Jum','Sab','Min'],TD=(new Date().getDay()+6)%7,C={s:'Sayur',l:'Lauk',b:'Bumbu dan lainnya'};
+const RAW=[
+['sa','Soto ayam','Soto','l:ayam kampung|1/4 ekor|15000;s:soun|1 bungkus|3000;s:kol|1/4 buah|3000;l:telur rebus|2 butir|4000;b:seledri|1 ikat|1500;b:bawang goreng|1 bungkus|2000;b:jeruk nipis|2 buah|2000;b:kunyit|1 ruas|1000'],
+['sb','Soto betawi','Soto','l:daging sapi|150 gr|25000;b:santan|1 bungkus|4000;s:kentang|2 buah|4000;s:tomat|1 buah|1500;b:emping|1 bungkus|5000;b:jeruk limau|2 buah|2000'],
+['sl','Soto lamongan','Soto','l:ayam kampung|1/4 ekor|15000;s:soun|1 bungkus|3000;l:telur rebus|2 butir|4000;b:koya kerupuk udang|1 bungkus|3000;s:kol|1/4 buah|3000;b:seledri|1 ikat|1500;b:jeruk nipis|2 buah|2000'],
+['rw','Rawon','Soto','l:daging sapi|150 gr|25000;b:kluwek|3 buah|3000;s:tauge|1 ons|2000;l:telur asin|2 butir|6000;b:serai|1 batang|1000;b:jeruk purut|3 lembar|500'],
+['ay','Sayur asem','Sunda','s:kacang panjang|1 ikat|4000;s:jagung manis|1 buah|5000;s:labu siam|1 buah|6000;s:melinjo|1 ons|3000;b:asam jawa|1 bungkus|2000;b:kacang tanah|1 ons|2000'],
+['pi','Pepes ikan','Sunda','l:ikan nila|1/2 kg|20000;b:daun pisang|1 lembar|2000;s:kemangi|1 ikat|1500;s:tomat|1 buah|1500;b:cabai rawit|1 ons|3000;b:serai|1 batang|1000'],
+['kr','Karedok','Sunda','s:kacang panjang|1 ikat|4000;s:kol|1/4 buah|3000;s:tauge|1 ons|2000;s:timun|1 buah|2000;s:kemangi|1 ikat|1500;b:kacang tanah|2 ons|4000;b:kencur|1 ruas|1000'],
+['lp','Lalapan dan sambal terasi','Sunda','b:terasi|1 buah|2000;b:cabai rawit|1 ons|3000;s:tomat|2 buah|3000;s:timun|1 buah|2000;s:kemangi|1 ikat|1500;s:selada|1 ikat|3000'],
+['tg','Tempe goreng','Rumahan','l:tempe|2 papan|6000;b:tepung bumbu|1 bungkus|2000;b:bawang putih|3 siung|1500'],
+['ld','Sayur lodeh','Rumahan','s:terong|1 buah|3000;s:labu siam|1 buah|6000;s:kacang panjang|1 ikat|4000;b:santan|1 bungkus|4000;l:tempe|1 papan|3000;b:cabai merah|1 ons|3000'],
+['tb','Telur balado','Rumahan','l:telur|4 butir|8000;b:cabai merah|1 ons|4000;b:bawang merah|3 siung|1500;s:tomat|1 buah|1500'],
+['tk','Tumis kangkung','Rumahan','s:kangkung|1 ikat|3000;b:bawang putih|3 siung|1500;b:cabai merah|2 buah|1500;b:saus tiram|1 sachet|1500'],
+['st','Semur tahu','Rumahan','l:tahu|6 potong|5000;b:kecap manis|1 sachet|2000;b:bawang merah|4 siung|2000;b:bawang putih|2 siung|1000'],
+['kb','Kentang balado','Sayur','s:kentang|1/4 kg|6000;b:cabai merah|1 ons|4000;b:bawang merah|3 siung|1500;b:bawang putih|2 siung|1000;s:tomat|1 buah|1500'],
+['tn','Terong balado','Sayur','s:terong|3 buah|6000;b:cabai merah|1 ons|4000;b:bawang merah|3 siung|1500;s:tomat|1 buah|1500'],
+['pk','Perkedel kentang','Sayur','s:kentang|1/4 kg|6000;l:telur|1 butir|2000;b:bawang goreng|1 bungkus|2000;b:seledri|1 ikat|1500;b:bawang putih|2 siung|1000'],
+['cc','Capcay','Sayur','s:sawi putih|1/4 buah|3000;s:wortel|2 buah|3000;s:kembang kol|1/4 buah|4000;s:buncis|1 ons|2000;l:bakso|5 butir|5000;b:bawang putih|3 siung|1500'],
+['sp','Sayur sop','Sayur','s:wortel|2 buah|3000;s:kentang|1 buah|2000;s:kol|1/4 buah|3000;s:buncis|1 ons|2000;b:seledri|1 ikat|1500;b:bawang putih|3 siung|1500'],
+['by','Sayur bayam bening','Sayur','s:bayam|2 ikat|4000;s:jagung manis|1 buah|5000;b:bawang putih|3 siung|1500;b:bawang merah|3 siung|1500'],
+['ob','Oseng buncis tempe','Sayur','s:buncis|1/4 kg|5000;l:tempe|1 papan|3000;b:bawang merah|3 siung|1500;b:bawang putih|2 siung|1000;b:cabai merah|2 buah|1500'],
+['tl','Tumis labu siam','Sayur','s:labu siam|2 buah|6000;b:bawang putih|3 siung|1500;b:cabai merah|2 buah|1500;b:saus tiram|1 sachet|1500'],
+['gg','Gado-gado','Sayur','s:kentang|2 buah|4000;s:tauge|1 ons|2000;s:kacang panjang|1 ikat|4000;s:kol|1/4 buah|3000;l:telur rebus|2 butir|4000;b:kacang tanah|2 ons|4000'],
+['pc','Pecel sayur','Sayur','s:bayam|1 ikat|2000;s:kangkung|1 ikat|3000;s:tauge|1 ons|2000;s:kacang panjang|1 ikat|4000;b:kacang tanah|2 ons|4000;b:kencur|1 ruas|1000;b:cabai rawit|1 ons|3000'],
+['ur','Urap sayur','Sayur','b:kelapa parut|1/2 butir|4000;s:kacang panjang|1 ikat|4000;s:tauge|1 ons|2000;s:bayam|1 ikat|2000;b:kencur|1 ruas|1000;b:cabai merah|2 buah|1500'],
+['oo','Oseng oncom','Sunda','l:oncom|1 papan|3000;b:cabai rawit|1 ons|3000;s:kemangi|1 ikat|1500;b:bawang merah|3 siung|1500;b:bawang putih|2 siung|1000'],
+['ag','Ayam goreng','Rumahan','l:ayam|1/4 ekor|15000;b:bawang putih|4 siung|2000;b:kunyit|1 ruas|1000;b:ketumbar|1 sachet|1000'],
+['ot','Orek tempe','Rumahan','l:tempe|2 papan|6000;b:kecap manis|1 sachet|2000;b:bawang merah|3 siung|1500;b:bawang putih|2 siung|1000;b:cabai merah|2 buah|1500'],
+['ig','Ikan goreng','Ikan','l:ikan kembung|1/2 kg|20000;b:bawang putih|3 siung|1500;b:kunyit|1 ruas|1000;b:jeruk nipis|2 buah|2000'],
+['lg','Lele goreng','Ikan','l:ikan lele|1/2 kg|18000;b:bawang putih|3 siung|1500;b:kunyit|1 ruas|1000;b:ketumbar|1 sachet|1000'],
+['ik','Ikan bumbu kuning','Ikan','l:ikan kembung|1/2 kg|20000;b:kunyit|1 ruas|1000;b:bawang merah|3 siung|1500;b:bawang putih|2 siung|1000;b:cabai merah|1 ons|3000;b:serai|1 batang|1000'],
+['ia','Ikan asam manis','Ikan','l:ikan nila|1/2 kg|20000;b:bawang bombay|1 buah|3000;s:tomat|1 buah|1500;b:cabai merah|2 buah|1500;b:saus tomat|1 sachet|1500'],
+['ib','Ikan bakar kecap','Ikan','l:ikan nila|1/2 kg|20000;b:kecap manis|1 sachet|2000;b:bawang putih|3 siung|1500;b:jeruk nipis|2 buah|2000'],
+['pp','Pindang ikan patin','Ikan','l:ikan patin|1/2 kg|20000;b:serai|1 batang|1000;b:lengkuas|1 ruas|1000;b:kunyit|1 ruas|1000;b:cabai rawit|1 ons|3000;s:tomat|1 buah|1500'],
+['bl','Tongkol balado','Ikan','l:ikan tongkol|1/2 kg|20000;b:cabai merah|1 ons|4000;b:bawang merah|3 siung|1500;s:tomat|1 buah|1500'],
+['tr','Teri kacang','Ikan','l:ikan teri|1 ons|6000;b:kacang tanah|1 ons|2000;b:cabai merah|2 buah|1500;b:bawang putih|2 siung|1000'],
+['us','Udang saus padang','Ikan','l:udang|1/4 kg|25000;b:cabai merah|1 ons|4000;b:bawang bombay|1 buah|3000;b:saus tomat|1 sachet|1500;l:telur|1 butir|2000'],
+['cm','Cumi saus tiram','Ikan','l:cumi|1/4 kg|25000;b:bawang putih|3 siung|1500;b:cabai merah|2 buah|1500;b:saus tiram|1 sachet|1500;b:bawang bombay|1 buah|3000']];
+const M={},ML=[];RAW.forEach(([id,n,c,s])=>{const m={id,n,c,ing:s.split(';').map(x=>{const[k,r]=x.split(':'),[a,q,p]=r.split('|');return{k,n:a,q,p:+p}})};M[id]=m;ML.push(m)});
+const tot=m=>m.ing.reduce((a,i)=>a+i.p,0);
+let S={day:TD,budget:50000,plan:{},have:{},price:{},bought:{},extra:{},remind:true,rk:'w',cat:'Semua',q:''};
+try{Object.assign(S,JSON.parse(localStorage.getItem('cbi')||'{}'))}catch(e){}
+S.scr='home';S.af=false;S.q='';
+const sv=()=>{try{localStorage.setItem('cbi',JSON.stringify(S))}catch(e){}},$=s=>document.querySelector(s);
+const need=d=>{const m={};(S.plan[d]||[]).forEach(id=>M[id].ing.forEach(i=>{const o=m[i.n]||(m[i.n]={n:i.n,k:i.k,q:[],p:0});o.q.push(i.q);o.p+=i.p}));return Object.values(m).map(o=>({...o,q:o.q.join(' + '),p:S.price[o.n]??o.p}))};
+const ex=d=>S.extra[d]||(S.extra[d]=[]),bg=d=>S.bought[d]||(S.bought[d]={});
+const est=d=>need(d).filter(x=>!S.have[x.n]).reduce((a,x)=>a+x.p,0)+ex(d).reduce((a,x)=>a+x.p,0);
+const spent=d=>Object.values(bg(d)).reduce((a,b)=>a+b,0)+ex(d).filter(x=>x.b).reduce((a,x)=>a+x.p,0);
+const anyB=d=>Object.keys(bg(d)).length>0||ex(d).some(x=>x.b),val=d=>anyB(d)?spent(d):est(d);
+const lst=()=>{const q=S.q.toLowerCase(),p=S.plan[S.day]||[];return ML.filter(m=>(S.cat=='Semua'||m.c==S.cat)&&m.n.toLowerCase().includes(q)).map(m=>{const on=p.includes(m.id);return `<button class="m${on?' s':''}" data-a="pick" data-v="${m.id}" aria-pressed="${on}"><span>${m.n}<small>${({Sunda:'Masakan Sunda',Rumahan:'Masakan rumahan',Sayur:'Menu sayur',Ikan:'Ikan dan seafood'})[m.c]||'Soto'}</small></span><i>${rp(tot(m))}</i>${on?'<b class="t">Terpilih</b>':''}</button>`}).join('')||'<p class="mu">Menu tidak ditemukan.</p>'};
+const sum=()=>{const p=S.plan[S.day]||[],t=p.reduce((a,id)=>a+tot(M[id]),0),s=S.budget-t;return `<div class="sp"><b>${p.length} menu dipilih</b><b>${rp(t)}</b></div><div style="font-size:13px;font-weight:800;color:${s<0?'var(--rd)':'var(--gr)'};margin:2px 0 10px">${p.length?(s<0?'Lewat budget '+rp(-s):'Aman, sisa budget '+rp(s)):'Belum ada menu dipilih'}</div><button class="btn" data-a="go" data-v="bahan" ${p.length?'':'disabled'}>Lihat Bahan yang Dibeli</button>`};
+const empty=()=>`<h1>Belum ada menu</h1><p class="mu">Pilih menu masak dulu, Bu, nanti bahannya muncul di sini.</p><button class="btn" data-a="go" data-v="menu">Pilih Menu</button>`;
+const V={
+home:()=>`<h1>Haii, Ibu!</h1><div style="font-size:20px;font-weight:800;color:var(--gr)">Hari ini mau masak apa?</div>${S.remind&&(S.plan[TD]||[]).length&&!anyB(TD)?'<div class="c">Jangan lupa ke pasar hari ini ya, Bu. Daftar belanjaannya sudah siap.</div>':''}
+<svg viewBox="0 0 350 330" role="img" aria-label="Ibu membawa keranjang di depan lapak sayur pasar" style="width:100%;height:auto;border-radius:22px;display:block"><rect width="350" height="330" fill="#FFE3B8"/><circle cx="290" cy="50" r="26" fill="#F6B94C"/><g class="cl"><ellipse cx="90" cy="48" rx="34" ry="12" fill="#fff"/><ellipse cx="116" cy="40" rx="22" ry="11" fill="#fff"/></g><rect x="150" y="110" width="190" height="14" fill="#8A5A2B"/><path d="M140 110h210l-12 40H152z" fill="#B4531A"/><path d="M175 110l-6 40M210 110l-3 40M245 110v40M280 110l3 40M315 110l6 40" stroke="#FFF8EE" stroke-width="16" opacity=".9"/><rect x="156" y="150" width="8" height="120" fill="#8A5A2B"/><rect x="326" y="150" width="8" height="120" fill="#8A5A2B"/><rect x="150" y="226" width="190" height="14" rx="3" fill="#8A5A2B"/><rect x="160" y="240" width="170" height="60" fill="#C98B4A"/><circle cx="185" cy="214" r="12" fill="#D6402B"/><circle cx="207" cy="216" r="12" fill="#D6402B"/><circle cx="246" cy="212" r="16" fill="#4F9A5B"/><circle cx="276" cy="214" r="14" fill="#6FB46B"/><path d="M300 226l8-26 8 26zM316 226l8-26 8 26z" fill="#E8833A"/><rect y="300" width="350" height="30" fill="#EAC38A"/><g class="bob"><path d="M52 170c-22 0-30 40-30 80v60h84v-60c0-40-12-80-34-80z" fill="#2F7D4F"/><circle cx="64" cy="132" r="24" fill="#E8B48A"/><path d="M40 128c0-22 14-30 26-30 14 0 24 10 24 28-8-10-16-14-26-14-10 0-18 4-24 16z" fill="#2B2118"/><circle cx="64" cy="98" r="10" fill="#2B2118"/><circle cx="56" cy="134" r="2.5" fill="#2B2118"/><circle cx="74" cy="134" r="2.5" fill="#2B2118"/><path d="M57 144q8 7 16 0" stroke="#2B2118" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M96 200l36 22" stroke="#E8B48A" stroke-width="12" stroke-linecap="round"/><path d="M112 222h56l-8 46h-40z" fill="#C98B4A"/><path d="M120 222c0-24 40-24 40 0" stroke="#8A5A2B" stroke-width="4" fill="none"/><circle cx="128" cy="218" r="9" fill="#4F9A5B"/><circle cx="148" cy="216" r="9" fill="#D6402B"/></g></svg>
+<div><span class="ch" style="display:inline-block;line-height:40px">Budget hari ini ${rp(S.budget)}</span></div><button class="btn" data-a="go" data-v="menu">Pilih Menu Hari Ini</button><button class="btn o" data-a="go" data-v="budget">Lihat Rekap Minggu Ini</button>`,
+menu:()=>`<div><h1>Pilih Menu</h1><div class="sub">${DN[S.day]} · Budget ${rp(S.budget)}</div></div><div class="rw">${DN.map((n,i)=>`<button class="ch" data-a="day" data-v="${i}" aria-pressed="${i==S.day}">${n}</button>`).join('')}</div><label><span class="sr">Cari masakan</span><input id="q" class="in" placeholder="Cari masakan, misal soto" value="${S.q}"></label><div class="rw">${['Semua','Sayur','Ikan','Soto','Sunda','Rumahan'].map(c=>`<button class="ch" data-a="cat" data-v="${c}" aria-pressed="${S.cat==c}">${c}</button>`).join('')}</div><div id="lst" class="col">${lst()}</div><div id="sum" class="c" style="position:sticky;bottom:0">${sum()}</div>`,
+bahan:()=>{const d=S.day,n=need(d);if(!n.length)return empty();const b=n.filter(x=>!S.have[x.n]),h=n.filter(x=>S.have[x.n]),r=(x,c)=>`<label class="row${c}"><input type="checkbox" data-a="have" data-v="${x.n}" ${c?'checked':''}><div>${x.n}<small>${x.q}</small></div><em>${c?'Rp0':rp(x.p)}</em></label>`;
+return `<div><h1>Bahan yang Dibeli</h1><div class="sub">${(S.plan[d]||[]).map(i=>M[i].n).join(', ')} · Centang kalau sudah ada di rumah</div></div><div class="hd">Perlu dibeli (${b.length})</div>${b.map(x=>r(x,'')).join('')}<div class="hd">Sudah ada di rumah (${h.length})</div>${h.map(x=>r(x,' x')).join('')}<div class="c"><div class="sp"><b>Perkiraan belanja</b><b>${rp(b.reduce((a,x)=>a+x.p,0))}</b></div><div class="sub" style="margin:2px 0 10px">Harga bisa diubah di Mode Pasar</div><button class="btn" data-a="go" data-v="pasar">Mulai Belanja di Pasar</button></div>`},
+pasar:()=>{const d=S.day,n=need(d).filter(x=>!S.have[x.n]),B=bg(d),E=ex(d);if(!n.length&&!E.length&&!(S.plan[d]||[]).length)return empty();
+const done=n.filter(x=>x.n in B).length+E.filter(x=>x.b).length,sp=spent(d),sl=S.budget-sp;
+const row=x=>{const on=x.n in B;return `<div class="row${on?' x':''}"><input type="checkbox" data-a="buy" data-v="${x.n}" aria-label="Sudah dibeli: ${x.n}" ${on?'checked':''}><div>${x.n}<small>${x.q}</small></div><input type="number" inputmode="numeric" data-a="pr" data-v="${x.n}" value="${on?B[x.n]:x.p}" aria-label="Harga ${x.n}"></div>`};
+return `<div><h1>Mode Pasar</h1><div class="sub">${done} dari ${n.length+E.length} sudah dibeli</div></div><div class="gc"><div class="sp"><span>Terpakai ${rp(sp)}</span><span>Budget ${rp(S.budget)}</span></div><div class="tr"><i style="width:${Math.min(100,sp/S.budget*100)}%"></i></div><div style="font-size:18px;font-weight:800">${sl<0?'Lewat '+rp(-sl):'Sisa '+rp(sl)}</div>${sl>=0&&sl<=10000?'<div style="font-size:13px;margin-top:4px">Hampir habis, pilih bahan yang paling penting dulu ya, Bu.</div>':''}</div>
+${['s','l','b'].map(k=>{const g=n.filter(x=>x.k==k);return g.length?`<div class="hd">${C[k]}</div>${g.map(row).join('')}`:''}).join('')}
+${E.length?`<div class="hd">Di luar menu</div>${E.map((x,i)=>`<div class="row${x.b?' x':''}"><input type="checkbox" data-a="xb" data-v="${i}" aria-label="Sudah dibeli: ${x.n}" ${x.b?'checked':''}><div>${x.n}<small><b class="tg">Tambahan</b></small></div><input type="number" inputmode="numeric" data-a="xp" data-v="${i}" value="${x.p}" aria-label="Harga ${x.n}"></div>`).join('')}`:''}
+${S.af?`<div class="c col"><input id="xn" class="in" placeholder="Nama barang, misal gula pasir" aria-label="Nama barang"><input id="xh" class="in" type="number" inputmode="numeric" placeholder="Perkiraan harga" aria-label="Perkiraan harga"><button class="btn" data-a="xadd">Simpan Barang</button></div>`:`<button class="btn d" data-a="af">+ Tambah Belanjaan Lain</button>`}
+<button class="btn" data-a="go" data-v="budget">Selesai Belanja</button>`},
+budget:()=>{const vs=DN.map((_,i)=>val(i)),B=S.budget,mx=Math.max(B*1.2,...vs),ov=vs.map((v,i)=>[i,v-B]).filter(x=>x[1]>0),hm=vs.reduce((a,v)=>a+(v>0&&v<=B?B-v:0),0),wk=vs.reduce((a,v)=>a+v,0),t=val(TD);
+const tip=ov.length?`${ov.map(([i,x])=>DN[i]+' lewat '+rp(x)).join(', ')}. Coba pilih menu yang lebih murah atau kurangi belanjaan tambahan.`:hm?`Semua hari sesuai budget. Kamu hemat ${rp(hm)} minggu ini.`:'Pilih menu dan catat belanjamu, nanti rekapnya muncul di sini.';
+return `<h1>Atur Budget</h1><div class="c"><b>Budget masak per hari</b><div class="rw" style="margin:10px 0">${[50000,75000,100000].map(v=>`<button class="ch" data-a="bud" data-v="${v}" aria-pressed="${B==v}">${v/1000} rb</button>`).join('')}</div><input class="in" type="number" inputmode="numeric" data-a="bud" placeholder="Isi sendiri, misal 60000" aria-label="Budget sendiri"></div>
+<div class="c"><div class="sp"><b>Rekap</b><span class="rw"><button class="ch" data-a="rk" data-v="h" aria-pressed="${S.rk=='h'}">Harian</button><button class="ch" data-a="rk" data-v="w" aria-pressed="${S.rk=='w'}">Mingguan</button></span></div>
+${S.rk=='h'?`<div class="sub" style="margin:8px 0">${DN[TD]} · ${anyB(TD)?'Terpakai':'Rencana'} ${rp(t)} dari ${rp(B)}</div><div style="font-size:20px;font-weight:800;color:${t>B?'var(--rd)':'var(--gr)'}">${t>B?'Lewat '+rp(t-B):'Sisa '+rp(B-t)}</div>`:`<div class="sub" style="margin:8px 0">Total ${rp(wk)} dari ${rp(B*7)}</div><div class="bars" role="img" aria-label="Pengeluaran per hari: ${vs.map((v,i)=>DN[i]+' '+rb(v)).join(', ')}"><div class="ln" style="bottom:${B/mx*100}px"></div>${vs.map(v=>`<div>${v>B?`<em>+${rb(v-B)}</em>`:''}<span>${rb(v)}</span><i class="${v>B?'o':''}" style="height:${Math.max(2,v/mx*100)}px"></i></div>`).join('')}</div><div class="days">${DN.map(n=>`<span>${n}</span>`).join('')}</div><div class="sub" style="margin-top:6px">Garis putus-putus = budget ${rp(B)} per hari. Angka merah = kelebihan dari budget (rb = ribu rupiah)</div>`}</div>
+<div class="c" style="background:var(--gl);border-color:var(--gr)"><div style="font-size:18px;font-weight:800;color:var(--gr)">${hm?'Kamu bisa hemat '+rp(hm):'Pengingat hemat'}</div><div style="font-size:14px;line-height:1.45;margin-top:6px">${tip}</div></div>
+<label class="row"><div>Ingatkan ke pasar<small>Pengingat tampil di Beranda saat aplikasi dibuka</small></div><input type="checkbox" role="switch" data-a="rem" ${S.remind?'checked':''}></label>`}};
+function render(){$('#v').innerHTML=V[S.scr]();$('#v').scrollTop=0;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v==S.scr?'page':'false'))}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t||t.tagName=='INPUT')return;const a=t.dataset.a,v=t.dataset.v,d=S.day;
+if(a=='go'){S.scr=v;S.af=false}
+else if(a=='day'){S.day=+v}else if(a=='cat'){S.cat=v}else if(a=='rk'){S.rk=v}else if(a=='af'){S.af=true}
+else if(a=='bud'){S.budget=+v}
+else if(a=='pick'){const p=S.plan[d]||(S.plan[d]=[]),i=p.indexOf(v);i<0?p.push(v):p.splice(i,1);sv();$('#lst').innerHTML=lst();$('#sum').innerHTML=sum();return}
+else if(a=='xadd'){const n=$('#xn').value.trim(),p=+$('#xh').value;if(!n)return;ex(d).push({n,p:p||0,b:false});S.af=false}
+sv();render()});
+document.addEventListener('change',e=>{const t=e.target,a=t.dataset.a,v=t.dataset.v,d=S.day;if(!a)return;
+if(a=='have'){t.checked?S.have[v]=1:delete S.have[v]}
+else if(a=='buy'){const x=need(d).find(i=>i.n==v);t.checked?bg(d)[v]=x?x.p:0:delete bg(d)[v]}
+else if(a=='pr'){S.price[v]=+t.value||0;if(v in bg(d))bg(d)[v]=S.price[v]}
+else if(a=='xb'){ex(d)[+v].b=t.checked}else if(a=='xp'){ex(d)[+v].p=+t.value||0}
+else if(a=='bud'){if(+t.value>0)S.budget=+t.value}
+else if(a=='rem'){S.remind=t.checked}
+sv();render()});
+document.addEventListener('input',e=>{if(e.target.id=='q'){S.q=e.target.value;$('#lst').innerHTML=lst()}});
+render();
+</script></body></html>
